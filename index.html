@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innosoft Projects | Training · Internship · Final Year Projects · Website Development · Digital Marketing</title>
+<meta name="description" content="Innosoft Projects — Weekend programming training, internship programs, final year projects for BSc/BCA/BE/MCA/MSc, website development from ₹3999, and digital marketing. Tamil Nadu.">
+<meta name="keywords" content="innosoft projects, final year project, python java training, internship, website development ₹3999, digital marketing, Chidambaram Tamil Nadu">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== DESIGN SYSTEM ===== */
+:root {
+  --ink: #08090a;
+  --ink2: #13161a;
+  --surface: #0f1318;
+  --purple: #7c3aed;
+  --purple-light: #a855f7;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --gold: #f59e0b;
+  --teal: #06b6d4;
+  --green: #10b981;
+  --white: #ffffff;
+  --muted: #6b7280;
+  --subtle: #1f2937;
+  --border: rgba(255,255,255,0.07);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed; pointer-events: none; z-index: 9999;
+  width: 12px; height: 12px;
+  background: var(--purple-light);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  position: fixed; pointer-events: none; z-index: 9998;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(168,85,247,0.4);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: transform 0.12s ease, width .3s, height .3s;
+}
+body:hover .cursor { opacity: 1; }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: fixed; top: 0; inset-x: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  height: 68px;
+  background: rgba(8,9,10,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.25rem;
+  color: var(--white); text-decoration: none;
+  letter-spacing: -0.5px;
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: white;
+  box-shadow: 0 0 20px rgba(124,58,237,0.4);
+}
+
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color .25s;
+}
+.nav-links a:hover { color: var(--white); }
+
+.nav-pill {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white !important; text-decoration: none;
+  padding: 9px 20px; border-radius: 50px;
+  font-size: 0.82rem; font-weight: 600;
+  transition: box-shadow .3s, transform .2s;
+  box-shadow: 0 0 20px rgba(124,58,237,0.35);
+}
+.nav-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 35px rgba(124,58,237,0.55);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 5% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated glow orbs */
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); pointer-events: none;
+  animation: drift 8s ease-in-out infinite alternate;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: rgba(124,58,237,0.18);
+  top: -100px; left: -100px;
+  animation-delay: 0s;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: rgba(37,99,235,0.15);
+  bottom: -80px; right: -80px;
+  animation-delay: -3s;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: rgba(6,182,212,0.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation-delay: -5s;
+}
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.1); }
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.3);
+  color: var(--purple-light);
+  padding: 6px 16px; border-radius: 50px;
+  font-size: 0.75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  background: var(--purple-light);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 .grad-text {
+  background: linear-gradient(135deg, var(--purple-light) 0%, var(--teal) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200%;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer {
+  0%{background-position:0%} 100%{background-position:200%}
+}
+
+.hero-desc {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: rgba(255,255,255,0.55);
+  max-width: 560px; line-height: 1.75;
+  margin: 0 auto 40px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-chips {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 44px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.chip {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 6px 14px; border-radius: 50px;
+  font-size: 0.78rem; color: rgba(255,255,255,0.65);
+  font-weight: 500;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 64px;
+  animation: fadeUp 0.6s 0.35s ease both;
+}
+.btn-glow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white; text-decoration: none;
+  padding: 15px 30px; border-radius: 50px;
+  font-weight: 600; font-size: 0.95rem;
+  transition: all .3s;
+  box-shadow: 0 0 0 0 rgba(124,58,237,0.4);
+  position: relative; overflow: hidden;
+}
+.btn-glow::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.btn-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 40px rgba(124,58,237,0.5);
+}
+.btn-glow:hover::after { opacity: 1; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8); text-decoration: none;
+  padding: 15px 30px; border-radius: 50px;
+  font-weight: 500; font-size: 0.95rem;
+  transition: all .3s;
+}
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.35);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+/* Stats bar */
+.hero-stats {
+  display: flex; gap: 48px; justify-content: center;
+  padding: 28px 48px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  animation: fadeUp 0.6s 0.45s ease both;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--purple-light), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 96px 5%; position: relative; }
+.section-wrap { max-width: 1200px; margin: 0 auto; }
+
+.section-tag {
+  display: inline-block;
+  color: var(--purple-light); font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 3px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.section-h {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800; letter-spacing: -1px;
+  margin-bottom: 16px; line-height: 1.15;
+}
+.section-sub {
+  color: var(--muted); font-size: 0.95rem;
+  max-width: 480px; line-height: 1.75;
+  margin-bottom: 52px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3), rgba(6,182,212,0.3), transparent);
+  margin: 0 5%;
+}
+
+/* ===== SERVICES GRID ===== */
+#services { background: var(--ink2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.svc-card {
+  background: rgba(255,255,255,0.02);
+  padding: 36px 28px;
+  transition: all .35s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.svc-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(124,58,237,0.08), transparent);
+  opacity: 0; transition: opacity .35s;
+}
+.svc-card:hover { background: rgba(124,58,237,0.06); }
+.svc-card:hover::before { opacity: 1; }
+.svc-card:hover .svc-icon { transform: scale(1.1) rotate(-5deg); }
+
+.svc-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem; font-weight: 700;
+  color: rgba(255,255,255,0.15);
+  letter-spacing: 2px; margin-bottom: 20px;
+}
+.svc-icon {
+  font-size: 2.2rem; margin-bottom: 16px;
+  display: block; transition: transform .3s;
+}
+.svc-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 8px; color: var(--white);
+}
+.svc-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+.svc-arrow {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--purple-light); font-size: 0.75rem;
+  font-weight: 600; margin-top: 16px;
+  text-decoration: none;
+  opacity: 0; transition: opacity .3s;
+}
+.svc-card:hover .svc-arrow { opacity: 1; }
+
+/* ===== TRAINING ===== */
+#training {
+  background: var(--ink);
+}
+
+.training-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+
+.lang-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin: 28px 0;
+}
+.lang-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
+  text-align: center; transition: all .3s;
+}
+.lang-card:hover {
+  border-color: rgba(124,58,237,0.4);
+  background: rgba(124,58,237,0.06);
+  transform: translateY(-4px);
+}
+.lang-icon { font-size: 2rem; margin-bottom: 6px; display: block; }
+.lang-name { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+
+.training-right {
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.feature-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: all .3s;
+}
+.feature-row:hover {
+  border-color: rgba(124,58,237,0.3);
+  background: rgba(124,58,237,0.05);
+}
+.feature-ico { font-size: 1.5rem; flex-shrink: 0; }
+.feature-text strong { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; }
+.feature-text span { font-size: 0.77rem; color: var(--muted); }
+
+.batch-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(37,99,235,0.2));
+  border: 1px solid rgba(124,58,237,0.3);
+  padding: 10px 20px; border-radius: 50px;
+  font-size: 0.82rem; font-weight: 600;
+  color: var(--purple-light);
+  margin-top: 8px; width: fit-content;
+}
+
+/* ===== INTERNSHIP ===== */
+#internship { background: var(--ink2); }
+
+.intern-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  margin-bottom: 40px;
+}
+.intern-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px 16px;
+  text-align: center; transition: all .35s;
+}
+.intern-card:hover {
+  border-color: rgba(6,182,212,0.4);
+  background: rgba(6,182,212,0.05);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.intern-ico { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+.intern-card h4 { font-size: 0.82rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.intern-card p { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+
+.intern-highlights {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.highlight-item {
+  padding: 24px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+.hl-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--teal), var(--blue-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hl-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+/* ===== FINAL YEAR PROJECTS ===== */
+#projects { background: var(--ink); }
+
+.degrees-row {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.degree-tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  transition: all .3s; cursor: pointer;
+}
+.degree-tab.active, .degree-tab:hover {
+  background: rgba(124,58,237,0.15);
+  border-color: rgba(124,58,237,0.4);
+}
+.degree-tab .dtag {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem; font-weight: 800;
+  color: var(--purple-light);
+}
+.degree-tab .dname { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+.project-services {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+}
+.proj-svc {
+  padding: 24px 16px; text-align: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 16px; transition: all .3s;
+}
+.proj-svc:hover {
+  border-color: rgba(124,58,237,0.35);
+  transform: translateY(-4px);
+}
+.ps-ico { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+.ps-name { font-size: 0.8rem; font-weight: 600; color: var(--white); }
+.ps-desc { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+
+/* ===== WEBSITE / DIGITAL ===== */
+#web-digital { background: var(--ink2); }
+
+.two-services {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.service-block {
+  border-radius: 24px; padding: 40px;
+  position: relative; overflow: hidden;
+}
+.service-block.web {
+  background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(6,182,212,0.06));
+  border: 1px solid rgba(37,99,235,0.2);
+}
+.service-block.dm {
+  background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(245,158,11,0.06));
+  border: 1px solid rgba(124,58,237,0.2);
+}
+.service-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.service-block.web::before { background: linear-gradient(90deg, var(--blue), var(--teal)); }
+.service-block.dm::before { background: linear-gradient(90deg, var(--purple), var(--gold)); }
+
+.sb-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+.sb-price {
+  display: inline-block;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 5px 14px; border-radius: 50px;
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--gold);
+  margin: 10px 0 16px;
+}
+.sb-list { list-style: none; margin-bottom: 28px; }
+.sb-list li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: rgba(255,255,255,0.75);
+  padding: 5px 0;
+}
+.sb-list .ck { color: var(--green); font-size: 0.9rem; }
+
+/* ===== TESTIMONIALS ===== */
+#reviews { background: var(--ink); }
+
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+}
+.review-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  transition: all .3s;
+}
+.review-card:hover {
+  border-color: rgba(124,58,237,0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 2px; }
+.review-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 20px; }
+.reviewer {
+  display: flex; align-items: center; gap: 12px;
+}
+.rev-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.rev-name { font-size: 0.85rem; font-weight: 600; }
+.rev-degree { font-size: 0.72rem; color: var(--muted); }
+
+/* ===== CONTACT ===== */
+#contact {
+  background: var(--ink2);
+}
+
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+}
+
+.contact-items { display: flex; flex-direction: column; gap: 16px; }
+.contact-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 14px; transition: all .3s;
+}
+.contact-item:hover {
+  border-color: rgba(124,58,237,0.3);
+  background: rgba(124,58,237,0.05);
+}
+.ci-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(124,58,237,0.15);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.ci-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+.ci-val { font-size: 0.92rem; font-weight: 500; }
+.ci-val a { color: var(--white); text-decoration: none; transition: color .2s; }
+.ci-val a:hover { color: var(--purple-light); }
+
+/* Form */
+.contact-form-box {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 36px;
+}
+.cf-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem; font-weight: 700;
+  margin-bottom: 24px;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fgroup { margin-bottom: 14px; }
+.fgroup label {
+  display: block; font-size: 0.72rem; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+}
+.fgroup input, .fgroup select, .fgroup textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 12px 14px;
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; outline: none;
+  transition: border-color .25s, background .25s;
+}
+.fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus {
+  border-color: var(--purple);
+  background: rgba(124,58,237,0.06);
+}
+.fgroup select option { background: var(--ink2); }
+.fgroup textarea { resize: vertical; min-height: 90px; }
+.fgroup.full { grid-column: 1 / -1; }
+
+.submit-btn {
+  width: 100%; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white; font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 600;
+  padding: 14px; border-radius: 50px;
+  transition: all .3s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 0 0 0 rgba(124,58,237,0.4);
+  margin-top: 6px;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(124,58,237,0.5);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  padding: 40px 5% 30px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin: 12px 0 20px; }
+.social-links { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; text-decoration: none;
+  transition: all .3s;
+}
+.social-btn:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); }
+
+.footer-col h5 {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.5); margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  font-size: 0.82rem; color: rgba(255,255,255,0.5);
+  text-decoration: none; transition: color .2s;
+}
+.footer-col ul li a:hover { color: var(--white); }
+
+.footer-bottom {
+  max-width: 1200px; margin: 20px auto 0;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+
+/* ===== WHATSAPP FLOAT ===== */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  background: #25d366; color: white; text-decoration: none;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  transition: all .3s;
+  animation: wa-pulse 2.5s ease-in-out infinite;
+}
+@keyframes wa-pulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 4px 45px rgba(37,211,102,0.8); }
+}
+.wa-float:hover { transform: scale(1.1); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .intern-grid { grid-template-columns: repeat(3, 1fr); }
+  .project-services { grid-template-columns: repeat(3, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:768px) {
+  .nav-links { display: none; }
+  .training-layout, .two-services, .contact-wrap, .reviews-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; padding: 20px 24px; }
+  .lang-grid { grid-template-columns: repeat(3, 1fr); }
+  .intern-highlights, .form-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .intern-grid { grid-template-columns: 1fr 1fr; }
+  .project-services { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">&lt;/&gt;</div>
+    INNOSOFT
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#internship">Internship</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#web-digital">Website & DM</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/918903836702" class="nav-pill" target="_blank">📱 WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    Tamil Nadu's Trusted Tech Partner · Learn Today, Lead Tomorrow
+  </div>
+
+  <h1>
+    Code. Build.<br>
+    <span class="grad-text">Grow Your Future.</span>
+  </h1>
+
+  <p class="hero-desc">
+    Weekend programming training, internship programs, final year projects,
+    professional websites & digital marketing — all under one roof.
+  </p>
+
+  <div class="hero-chips">
+    <span class="chip">🐍 Python</span>
+    <span class="chip">☕ Java</span>
+    <span class="chip">🌐 Web Dev</span>
+    <span class="chip">🎓 Final Year Projects</span>
+    <span class="chip">💼 Internship</span>
+    <span class="chip">📢 Digital Marketing</span>
+    <span class="chip">🌐 Website ₹3999</span>
+  </div>
+
+  <div class="hero-btns">
+    <a href="https://wa.me/918903836702?text=Hi%20Innosoft%2C%20I%20want%20to%20enroll!" class="btn-glow" target="_blank">
+      🚀 Enroll Now
+    </a>
+    <a href="#services" class="btn-ghost">View Services →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Client Rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">₹3999</div>
+      <div class="stat-label">Website From</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Domains</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Original Work</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES OVERVIEW -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-h">Everything You Need,<br>One Company.</h2>
+    <p class="section-sub">From student projects to business growth — Innosoft handles the tech so you can focus on success.</p>
+
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <span class="svc-icon">🖥️</span>
+        <h3>Weekend Programming Training</h3>
+        <p>Python, Java, C, C++, Web Dev — Saturday & Sunday batches with flexible timing. Beginners to advanced.</p>
+        <a href="#training" class="svc-arrow">Learn more →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <span class="svc-icon">💼</span>
+        <h3>Internship Program</h3>
+        <p>15-day online internship. Live projects, PPT, documentation, viva prep & certificate. 100% online.</p>
+        <a href="#internship" class="svc-arrow">Learn more →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <span class="svc-icon">🎓</span>
+        <h3>Final Year Projects</h3>
+        <p>College-approved projects for BSc, BCA, BE, MCA, MSc. Source code + report + PPT + viva support.</p>
+        <a href="#projects" class="svc-arrow">Learn more →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04</div>
+        <span class="svc-icon">🌐</span>
+        <h3>Website Development</h3>
+        <p>Professional business websites starting ₹3999. Custom design, mobile-friendly, SEO, fast hosting.</p>
+        <a href="#web-digital" class="svc-arrow">Learn more →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">05</div>
+        <span class="svc-icon">📢</span>
+        <h3>Digital Marketing</h3>
+        <p>SEO, social media, email marketing, PPC advertising. Grow your brand online with result-driven strategies.</p>
+        <a href="#web-digital" class="svc-arrow">Learn more →</a>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">06</div>
+        <span class="svc-icon">⚙️</span>
+        <h3>Business IT Solutions</h3>
+        <p>Custom ERP, CRM, inventory management, HR systems. Enterprise-grade software for any business size.</p>
+        <a href="#contact" class="svc-arrow">Contact us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="section-wrap">
+    <div class="training-layout">
+      <div>
+        <div class="section-tag">Weekend Batches</div>
+        <h2 class="section-h">Weekend Programming<br>Training & Internship</h2>
+        <p class="section-sub">Weekends change your future. Learn all programming languages from basics to advanced with hands-on practice.</p>
+
+        <div class="lang-grid">
+          <div class="lang-card">
+            <span class="lang-icon">🐍</span>
+            <div class="lang-name">Python</div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-icon">☕</span>
+            <div class="lang-name">Java</div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-icon">©️</span>
+            <div class="lang-name">C</div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-icon">⚡</span>
+            <div class="lang-name">C++</div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-icon">🌐</span>
+            <div class="lang-name">Web Dev</div>
+          </div>
+          <div class="lang-card">
+            <span class="lang-icon">➕</span>
+            <div class="lang-name">& More</div>
+          </div>
+        </div>
+
+        <div class="batch-badge">
+          📅 Saturday & Sunday · Flexible Timing
+        </div>
+        <div style="margin-top:20px;">
+          <a href="https://wa.me/918903836702?text=Hi%2C%20I%20want%20to%20join%20weekend%20programming%20training" class="btn-glow" target="_blank" style="display:inline-flex;">
+            🚀 Enroll Now
+          </a>
+        </div>
+      </div>
+
+      <div class="training-right">
+        <div class="feature-row">
+          <span class="feature-ico">🧠</span>
+          <div class="feature-text">
+            <strong>Easy Concept Based Learning</strong>
+            <span>From basics to advanced — step by step</span>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-ico">⌨️</span>
+          <div class="feature-text">
+            <strong>Hands-On Practice</strong>
+            <span>Improve by doing — real code every session</span>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-ico">🏗️</span>
+          <div class="feature-text">
+            <strong>Real-Time Projects</strong>
+            <span>Build your portfolio with actual projects</span>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-ico">🏆</span>
+          <div class="feature-text">
+            <strong>Certificate Provided</strong>
+            <span>Boost your career with a recognized certificate</span>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-ico">🖥️</span>
+          <div class="feature-text">
+            <strong>Live Project Training</strong>
+            <span>Work on real-world applications</span>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-ico">📡</span>
+          <div class="feature-text">
+            <strong>Online & Offline Classes</strong>
+            <span>Learn from anywhere — flexible mode</span>
+          </div>
+        </div>
+        <div class="feature-row">
+          <span class="feature-ico">🪑</span>
+          <div class="feature-text">
+            <strong>Limited Seats</strong>
+            <span>Personal attention guaranteed — enroll early!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+  <div class="section-wrap">
+    <div class="section-tag">For College Students</div>
+    <h2 class="section-h">Kickstart Your Career with<br>Our Internship Program</h2>
+    <p class="section-sub">Gain practical knowledge, work on real projects and build skills that shape your future. 100% online.</p>
+
+    <div class="intern-grid">
+      <div class="intern-card">
+        <span class="intern-ico">⌨️</span>
+        <h4>Live Projects</h4>
+        <p>Real-time projects for hands-on experience</p>
+      </div>
+      <div class="intern-card">
+        <span class="intern-ico">📊</span>
+        <h4>PPT Presentations</h4>
+        <p>Well-structured PowerPoint for each project</p>
+      </div>
+      <div class="intern-card">
+        <span class="intern-ico">📄</span>
+        <h4>Documentation</h4>
+        <p>Complete professional documentation provided</p>
+      </div>
+      <div class="intern-card">
+        <span class="intern-ico">🎤</span>
+        <h4>Viva Questions</h4>
+        <p>Model viva Q&A with clear explanations</p>
+      </div>
+      <div class="intern-card">
+        <span class="intern-ico">👨‍🏫</span>
+        <h4>Expert Guidance</h4>
+        <p>Industry expert support throughout the program</p>
+      </div>
+    </div>
+
+    <div class="intern-highlights">
+      <div class="highlight-item">
+        <div class="hl-num">15</div>
+        <div class="hl-label">Days Online Classes</div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-top:8px; line-height:1.6;">Live interactive · Step-by-step · Doubt clearing · Flexible</p>
+      </div>
+      <div class="highlight-item">
+        <div class="hl-num">🏅</div>
+        <div class="hl-label">Certificate Provided</div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-top:8px; line-height:1.6;">Enhance your resume · Boost your career · Industry recognized</p>
+      </div>
+      <div class="highlight-item">
+        <div class="hl-num">100%</div>
+        <div class="hl-label">Online — Learn Anywhere</div>
+        <p style="font-size:0.75rem; color:var(--muted); margin-top:8px; line-height:1.6;">Engineering · CS · IT/ECE/EEE · Final Year students welcome</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px; text-align:center;">
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:18px;">⚠️ Limited Seats — Enroll Now!</p>
+      <a href="https://wa.me/918903836702?text=Hi%2C%20I%20want%20to%20join%20the%20internship%20program" class="btn-glow" target="_blank">
+        💼 Apply for Internship
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINAL YEAR PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-tag">Final Year Projects</div>
+    <h2 class="section-h">Your Idea. Our Expertise.<br>Your Success.</h2>
+    <p class="section-sub">College-approved final year projects for every degree with complete end-to-end support.</p>
+
+    <div class="degrees-row">
+      <div class="degree-tab active">
+        <span class="dtag">BSc</span>
+        <span class="dname">CS, IT, Maths, Physics, Chemistry, Electronics</span>
+      </div>
+      <div class="degree-tab">
+        <span class="dtag">BCA</span>
+        <span class="dname">Computer Applications</span>
+      </div>
+      <div class="degree-tab">
+        <span class="dtag">BE</span>
+        <span class="dname">CSE, ECE, EEE, Mechanical, Civil, IT, AI&DS</span>
+      </div>
+      <div class="degree-tab">
+        <span class="dtag">MCA</span>
+        <span class="dname">Master of Computer Applications</span>
+      </div>
+      <div class="degree-tab">
+        <span class="dtag">MSc</span>
+        <span class="dname">CS, IT, Maths, Physics, Data Science, Biotech</span>
+      </div>
+    </div>
+
+    <div class="project-services">
+      <div class="proj-svc">
+        <span class="ps-ico">⌨️</span>
+        <div class="ps-name">Complete Source Code</div>
+        <div class="ps-desc">Clean, well-commented, college-standard</div>
+      </div>
+      <div class="proj-svc">
+        <span class="ps-ico">📝</span>
+        <div class="ps-name">Project Abstract</div>
+        <div class="ps-desc">Tailored to your university format</div>
+      </div>
+      <div class="proj-svc">
+        <span class="ps-ico">📋</span>
+        <div class="ps-name">Detailed Report</div>
+        <div class="ps-desc">All chapters — intro to future scope</div>
+      </div>
+      <div class="proj-svc">
+        <span class="ps-ico">🎯</span>
+        <div class="ps-name">PPT & Presentation</div>
+        <div class="ps-desc">Professional slides for final eval</div>
+      </div>
+      <div class="proj-svc">
+        <span class="ps-ico">🎤</span>
+        <div class="ps-name">Viva Q&A Support</div>
+        <div class="ps-desc">Curated questions + clear explanations</div>
+      </div>
+    </div>
+
+    <div style="margin-top:36px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+      <a href="https://wa.me/918903836702?text=Hi%2C%20I%20need%20a%20final%20year%20project" class="btn-glow" target="_blank">
+        🎓 Get Your Project
+      </a>
+      <div style="display:flex; gap:24px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--purple-light);">200+</div>
+          <div style="font-size:0.72rem; color:var(--muted);">Projects Done</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--teal);">100%</div>
+          <div style="font-size:0.72rem; color:var(--muted);">Original Work</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; color:var(--gold);">On-Time</div>
+          <div style="font-size:0.72rem; color:var(--muted);">Delivery</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WEBSITE + DIGITAL MARKETING -->
+<section id="web-digital">
+  <div class="section-wrap">
+    <div class="section-tag">Business Growth</div>
+    <h2 class="section-h">Take Your Business<br>to the Next Level!</h2>
+    <p class="section-sub">Professional websites and result-driven digital marketing to boost your online presence.</p>
+
+    <div class="two-services">
+      <!-- Website -->
+      <div class="service-block web">
+        <span class="sb-icon">🌐</span>
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; margin-bottom:6px;">Website Development</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">உங்கள் Business இன்னும் Online-ல் இல்லையா?</p>
+        <span class="sb-price">Starting @ ₹3999 மட்டும்!</span>
+        <ul class="sb-list">
+          <li><span class="ck">✓</span> Custom Design — Unique & Creative</li>
+          <li><span class="ck">✓</span> Mobile Friendly — Works on all devices</li>
+          <li><span class="ck">✓</span> SEO Setup — Rank higher on Google</li>
+          <li><span class="ck">✓</span> Fast Loading — Speed optimized</li>
+          <li><span class="ck">✓</span> Free Support — We're here to help</li>
+        </ul>
+        <a href="https://wa.me/918903836702?text=Hi%2C%20I%20want%20a%20website%20for%20my%20business%20-%20starting%20package" class="btn-glow" target="_blank" style="display:inline-flex; font-size:0.85rem; padding:12px 24px;">
+          🌐 Get My Website
+        </a>
+      </div>
+
+      <!-- Digital Marketing -->
+      <div class="service-block dm">
+        <span class="sb-icon">📢</span>
+        <h3 style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:800; margin-bottom:6px;">Digital Marketing</h3>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Grow Your Brand Online — Result-driven strategies</p>
+        <span class="sb-price" style="color:var(--purple-light);">Contact for Pricing</span>
+        <ul class="sb-list">
+          <li><span class="ck">✓</span> Search Engine Optimization (SEO)</li>
+          <li><span class="ck">✓</span> Social Media Marketing (SMM)</li>
+          <li><span class="ck">✓</span> Email Marketing</li>
+          <li><span class="ck">✓</span> Pay-Per-Click (PPC) Advertising</li>
+          <li><span class="ck">✓</span> Analytics & Reporting</li>
+        </ul>
+        <a href="https://wa.me/918903836702?text=Hi%2C%20I%20need%20digital%20marketing%20for%20my%20business" class="btn-glow" target="_blank" style="display:inline-flex; font-size:0.85rem; padding:12px 24px; background:linear-gradient(135deg,var(--purple),var(--gold));">
+          📢 Grow My Business
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-wrap">
+    <div class="section-tag">Student Reviews</div>
+    <h2 class="section-h">What Students Say</h2>
+    <p class="section-sub" style="margin-bottom:40px;">Real feedback from students who submitted their projects with Innosoft's help.</p>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Keerthana explained every module of my Java project so clearly that I could answer all viva questions confidently. The source code was clean, the documentation was perfect, and I got full marks. Innosoft is the best!"</p>
+        <div class="reviewer">
+          <div class="rev-avatar">RK</div>
+          <div>
+            <div class="rev-name">Rajesh Kumar</div>
+            <div class="rev-degree">BE CSE — Anna University</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Swathi helped me with my Python project from scratch. She was patient, explained the code well, and even helped me set up the demo on my laptop the day before submission. Couldn't have done it without her!"</p>
+        <div class="reviewer">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,var(--teal),var(--blue));">PM</div>
+          <div>
+            <div class="rev-name">Priya Meenakshi</div>
+            <div class="rev-degree">MSc CS — Annamalai University</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Got my complete project — source code, report, PPT, and viva questions — all in one package. The project was approved by my guide without a single revision. Highly recommend Innosoft to everyone!"</p>
+        <div class="reviewer">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,var(--gold),#ef4444);">SK</div>
+          <div>
+            <div class="rev-name">Santhosh Krishnan</div>
+            <div class="rev-degree">BCA — Bharathidasan University</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I was stressed about my final year project deadline but Innosoft delivered everything on time, even helped me with the synopsis. The team is very responsive and the quality exceeded my expectations. 10/10!"</p>
+        <div class="reviewer">
+          <div class="rev-avatar" style="background:linear-gradient(135deg,var(--green),var(--teal));">LA</div>
+          <div>
+            <div class="rev-name">Lakshmi Aravind</div>
+            <div class="rev-degree">MCA — Madras University</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-h">Start Your Journey Today</h2>
+
+    <div class="contact-wrap">
+      <div>
+        <p style="font-size:0.9rem; color:var(--muted); line-height:1.75; margin-bottom:32px;">
+          Project, training, website, internship — எதுவும் சரி! WhatsApp-ல் message பண்ணுங்க, 2 hours-க்குள் reply பண்றோம்.
+        </p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Call / WhatsApp</div>
+              <div class="ci-val"><a href="tel:+918903836702">+91 89038 36702</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📧</div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-val"><a href="mailto:innosoftprojects@gmail.com">innosoftprojects@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">👩‍💼</div>
+            <div>
+              <div class="ci-label">Contact Person</div>
+              <div class="ci-val">Keerthana — Project Manager</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label">Location</div>
+              <div class="ci-val">Chidambaram & Bhuvanagiri, Tamil Nadu</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">🌐</div>
+            <div>
+              <div class="ci-label">Website</div>
+              <div class="ci-val"><a href="https://innosoft-projects.vercel.app/" target="_blank">innosoft-projects.vercel.app</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;">
+          <a href="https://wa.me/918903836702" target="_blank" class="btn-glow" style="display:inline-flex; background:linear-gradient(135deg,#25d366,#128c7e); box-shadow:0 0 25px rgba(37,211,102,0.35);">
+            💬 WhatsApp இல் பேசலாம்!
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-box">
+        <div class="cf-title">📬 Quick Inquiry</div>
+        <div class="form-grid">
+          <div class="fgroup">
+            <label>Your Name</label>
+            <input type="text" placeholder="பெயர் / Name" id="cname">
+          </div>
+          <div class="fgroup">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" id="cphone">
+          </div>
+          <div class="fgroup">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" id="cemail">
+          </div>
+          <div class="fgroup">
+            <label>Service Needed</label>
+            <select id="cservice">
+              <option value="">Select Service</option>
+              <option>Weekend Programming Training</option>
+              <option>Internship Program</option>
+              <option>Final Year Project — BSc</option>
+              <option>Final Year Project — BCA</option>
+              <option>Final Year Project — BE/B.Tech</option>
+              <option>Final Year Project — MCA</option>
+              <option>Final Year Project — MSc</option>
+              <option>Website Development</option>
+              <option>Digital Marketing</option>
+              <option>Business IT Solution</option>
+              <option>Not sure — Suggest me</option>
+            </select>
+          </div>
+          <div class="fgroup full">
+            <label>Message / Requirements</label>
+            <textarea placeholder="உங்கள் requirement சொல்லுங்க..." id="cmsg"></textarea>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="sendWA()">
+          📱 WhatsApp-ல் Send பண்ணு →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:14px;">
+        <div class="logo-mark">&lt;/&gt;</div>
+        INNOSOFT PROJECTS
+      </div>
+      <p>Tamil Nadu's trusted tech partner for students and businesses. Learn Today, Lead Tomorrow.</p>
+      <div class="social-links">
+        <a href="https://github.com/innosoftprojects-hash" class="social-btn" target="_blank" title="GitHub">💻</a>
+        <a href="https://www.linkedin.com/in/innosoft-projects-94a1373b4/" class="social-btn" target="_blank" title="LinkedIn">🔗</a>
+        <a href="mailto:innosoftprojects@gmail.com" class="social-btn" title="Email">📧</a>
+        <a href="https://wa.me/918903836702" class="social-btn" target="_blank" title="WhatsApp">💬</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#training">Weekend Training</a></li>
+        <li><a href="#internship">Internship Program</a></li>
+        <li><a href="#projects">Final Year Projects</a></li>
+        <li><a href="#web-digital">Website Development</a></li>
+        <li><a href="#web-digital">Digital Marketing</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Degrees</h5>
+      <ul>
+        <li><a href="#projects">BSc Projects</a></li>
+        <li><a href="#projects">BCA Projects</a></li>
+        <li><a href="#projects">BE Projects</a></li>
+        <li><a href="#projects">MCA Projects</a></li>
+        <li><a href="#projects">MSc Projects</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+918903836702">+91 89038 36702</a></li>
+        <li><a href="mailto:innosoftprojects@gmail.com">innosoftprojects@gmail.com</a></li>
+        <li><a href="#">Chidambaram, TN</a></li>
+        <li><a href="https://innosoft-projects.vercel.app/" target="_blank">innosoft-projects.vercel.app</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Innosoft Projects. Built with ❤️ in Tamil Nadu. Code | Design | Grow</p>
+    <p style="color:var(--purple-light); font-size:0.75rem;">Empowering Students & Businesses Since 2024</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/918903836702?text=Hi%20Innosoft%2C%20I%20need%20your%20help!" class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a, button, .svc-card, .lang-card, .degree-tab').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    ring.style.width = '55px';
+    ring.style.height = '55px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// Degree tabs
+document.querySelectorAll('.degree-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.degree-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.svc-card, .lang-card, .feature-row, .intern-card, .proj-svc, .review-card, .contact-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// WhatsApp form submit
+function sendWA() {
+  const name = document.getElementById('cname').value;
+  const phone = document.getElementById('cphone').value;
+  const service = document.getElementById('cservice').value;
+  const msg = document.getElementById('cmsg').value;
+
+  if(!name || !phone) { alert('Name மற்றும் Phone number enter பண்ணுங்க!'); return; }
+
+  const text = `Hi Innosoft! 👋\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nMessage: ${msg}\n\nPlease help me!`;
+  window.open(`https://wa.me/918903836702?text=${encodeURIComponent(text)}`, '_blank');
+}
+</script>
+</body>
+</html>
